@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПсихоТесты | Платформа психологической диагностики</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @font-face {
+            font-family: 'Zhizn';
+            src: url('https://fonts.cdnfonts.com/s/96533/Zhizn.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <a href="#" class="logo">
+            <div class="logo-star">
+                <span class="logo-letter">б</span>
+            </div>
+            <span class="logo-text">ПсихоТесты</span>
+        </a>
+        
+        <div class="header-right">
+            <nav class="header-nav">
+                <a href="#" class="nav-link">Тесты</a>
+                <a href="#" class="nav-link">Анализ</a>
+                <a href="#" class="nav-link">Статьи</a>
+                <a href="#" class="nav-link">О нас</a>
+            </nav>
+            
+            <button class="auth-button" id="authBtn">
+                <i class="fas fa-user"></i>
+                <span id="authText">Войти</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <!-- Левая колонка - тесты -->
+        <div class="tests-column">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-star section-icon"></i>
+                    Рекомендованные тесты
+                </h2>
+                <p class="section-subtitle">Подберите тест, соответствующий вашему текущему состоянию</p>
+                <div class="tests-filter">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="stress">Стресс</button>
+                    <button class="filter-btn" data-filter="emotions">Эмоции</button>
+                    <button class="filter-btn" data-filter="anxiety">Тревога</button>
+                    <button class="filter-btn" data-filter="depression">Депрессия</button>
+                </div>
+                <div class="reset-section">
+                    <button class="reset-button" id="resetAllTests">
+                        <i class="fas fa-redo"></i> Сбросить все результаты
+                    </button>
+                </div>
+            </div>
+            
+            <div class="tests-list" id="testsList">
+                <!-- Тесты будут загружены через JavaScript -->
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <span>Загружаем тесты...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правая колонка - анализ эмоций -->
+        <div class="emotions-column">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-line section-icon"></i>
+                    Анализ состояния
+                </h2>
+                <p class="section-subtitle">На основе пройденных тестов</p>
+                <div class="last-updated">
+                    <i class="fas fa-sync-alt"></i>
+                    Обновлено сегодня
+                </div>
+            </div>
+            
+            <div class="emotions-stats">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(182, 130, 117, 0.1); color: #B68275;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="completedTests">8</div>
+                        <div class="stat-label">Пройдено тестов</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(156, 171, 166, 0.1); color: #9CABA6;">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Дней подряд</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="emotions-list" id="emotionsList">
+                <!-- Эмоции будут загружены через JavaScript -->
+            </div>
+            
+            <div class="recommendations">
+                <h3 class="recommendations-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Рекомендации на сегодня
+                </h3>
+                <div id="recommendationsList">
+                    <!-- Рекомендации будут загружены через JavaScript -->
+                </div>
+            </div>
+            
+            <div class="emotion-gif">
+                <img src="https://media.giphy.com/media/l3q2K5jinAlChoCLS/giphy.gif" 
+                     alt="Эмоциональное состояние" 
+                     id="emotionGif">
+                <div class="gif-caption">Ваше эмоциональное состояние сегодня</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно теста -->
+    <div class="modal-overlay" id="testModal">
+        <div class="modal-content">
+            <button class="close-button" id="closeModal">×</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Контент модального окна будет загружен через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно результатов -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal-content">
+            <button class="close-button" id="closeResultModal">×</button>
+            <div class="result-section" id="resultBody">
+                <!-- Результаты будут загружены через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно подтверждения сброса -->
+    <div class="modal-overlay" id="resetModal">
+        <div class="modal-content">
+            <button class="close-button" id="closeResetModal">×</button>
+            <div class="reset-modal-body">
+                <h2 class="reset-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Сброс результатов
+                </h2>
+                <p class="reset-description">
+                    Вы уверены, что хотите сбросить все результаты тестов?<br>
+                    Это действие удалит всю историю прохождения тестов и сгенерирует новые рекомендации.
+                </p>
+                <div class="reset-actions">
+                    <button class="nav-button" id="cancelReset">
+                        <i class="fas fa-times"></i> Отмена
+                    </button>
+                    <button class="nav-button primary" id="confirmReset">
+                        <i class="fas fa-redo"></i> Сбросить все
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
